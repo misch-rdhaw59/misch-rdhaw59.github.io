@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haijiao06海角_海岛影像创作社区_海角六号摄影品牌</title>
+<meta name="description" content="haijiao06海角是面向海岛影像创作者的内容社区，提供海角六号社群、影像采集计划、海岸作品集与线下灯塔共创活动。">
+<meta name="keywords" content="haijiao06海角,海角六号,海岛影像,海角摄影,海岸创作社区">
+<link rel="canonical" href="https://www.haijiao06.example/">
+<style>
+:root{
+  --deep:#0f3b57;
+  --deep-2:#155273;
+  --teal:#1f7a8c;
+  --sky:#e7f3f7;
+  --sand:#f7f2e7;
+  --ink:#17303d;
+  --muted:#5b7686;
+  --line:#d3e3ea;
+  --accent:#f0a04b;
+  --accent-2:#e07a3f;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,59,87,.12);
+  --shadow-lg:0 18px 46px rgba(15,59,87,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.9rem,4.6vw,3.2rem);letter-spacing:.02em}
+h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+section{scroll-margin-top:84px}
+
+/* 顶部进度条 */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--accent));z-index:99;transition:width .12s linear}
+
+/* 头部导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.15rem;letter-spacing:.02em;color:var(--deep)}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%,var(--teal),var(--deep));
+  position:relative;overflow:hidden;
+}
+.logo-mark::after{content:"";position:absolute;left:-10%;right:-10%;bottom:6px;height:10px;background:var(--accent);border-radius:50% 50% 0 0/100% 100% 0 0}
+.nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav-links a{padding:.5rem .8rem;border-radius:10px;font-size:.95rem;color:var(--ink);transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--sky);color:var(--deep-2);outline:none}
+.nav-links a:focus-visible{box-shadow:0 0 0 2px var(--teal)}
+.nav-toggle{
+  display:none;background:var(--sky);border:1px solid var(--line);color:var(--deep);
+  border-radius:10px;padding:.4rem .7rem;font-size:1rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--teal)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(160deg,#0b2d44 0%,#12496a 45%,#1f7a8c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 10%,rgba(240,160,75,.32),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:4.6rem 0 4rem}
+.hero .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.18em;padding:.35rem .8rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;margin-bottom:1.1rem;color:#e9f7fb}
+.hero p.lead{font-size:1.05rem;color:#d5ebf3;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.35rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-primary{background:var(--accent);color:#22303a;box-shadow:0 8px 20px rgba(240,160,75,.35)}
+.btn-primary:hover{transform:translateY(-2px);background:#f6b25f}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem}
+.hero-stats b{display:block;font-size:1.55rem;color:#fff}
+.hero-stats span{font-size:.82rem;color:#bcd9e4;letter-spacing:.05em}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.18)}
+.hero-figure img{width:100%;aspect-ratio:4/3.2;object-fit:cover}
+.hero-figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;background:linear-gradient(transparent,rgba(6,26,38,.85));font-size:.82rem;color:#dceef5}
+
+/* 通用 section */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.section-head p{color:var(--muted);max-width:46em;margin:0}
+.kicker{font-size:.78rem;letter-spacing:.2em;color:var(--teal);font-weight:700;text-transform:uppercase;display:block;margin-bottom:.4rem}
+.pad{padding:4.2rem 0}
+.bg-sky{background:var(--sky)}
+.bg-sand{background:var(--sand)}
+
+/* 卡片通用 */
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 4px 14px rgba(15,59,87,.06);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d8e3}
+
+/* 品牌介绍 */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+.about-grid figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.about-grid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.6rem}
+.about-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem}
+.about-list li::before{content:"";flex:0 0 auto;width:9px;height:9px;margin-top:.6rem;border-radius:50%;background:var(--accent)}
+
+/* 数据条 */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.metric{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:center}
+.metric b{display:block;font-size:1.6rem;color:var(--deep-2)}
+.metric span{font-size:.82rem;color:var(--muted)}
+
+/* 影像计划 卡片网格 */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.plan-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.plan-card figure{margin:0;overflow:hidden}
+.plan-card img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.plan-card:hover img{transform:scale(1.06)}
+.plan-body{padding:1.25rem 1.35rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tag{display:inline-flex;align-items:center;font-size:.74rem;letter-spacing:.08em;padding:.2rem .6rem;border-radius:999px;background:var(--sky);color:var(--deep-2);font-weight:600;width:fit-content}
+.plan-body p{font-size:.92rem;color:var(--muted);margin:0}
+.plan-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:var(--sky);border:1px solid var(--line);
+  color:var(--deep-2);border-radius:999px;padding:.3rem .75rem;font-size:.82rem;cursor:pointer;transition:background .2s,color .2s,transform .15s;
+}
+.like-btn:hover{background:#d6eaf2}
+.like-btn.on{background:var(--accent-2);border-color:var(--accent-2);color:#fff;transform:scale(1.04)}
+
+/* 筛选器 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.filter-bar input[type=search]{
+  flex:1 1 240px;min-width:200px;padding:.65rem .9rem;border-radius:12px;
+  border:1px solid var(--line);font-size:.92rem;color:var(--ink);background:var(--white);
+}
+.filter-bar input[type=search]:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--muted);
+  border-radius:999px;padding:.38rem .9rem;font-size:.85rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--teal);color:var(--deep-2)}
+.chip.active{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 作品集 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.shot{
+  position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  background:var(--white);box-shadow:0 4px 14px rgba(15,59,87,.06);transition:transform .25s,box-shadow .25s;
+}
+.shot:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.shot figure{margin:0;position:relative}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot-body{padding:1rem 1.1rem 1.15rem}
+.shot-body h3{font-size:1rem;margin-bottom:.3rem}
+.shot-body p{font-size:.86rem;color:var(--muted);margin:0}
+.shot-actions{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);background:var(--sand);
+  color:var(--ink);border-radius:999px;padding:.28rem .7rem;font-size:.8rem;cursor:pointer;transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--teal);color:var(--deep-2)}
+.mini-btn.fav{background:var(--teal);border-color:var(--teal);color:#fff}
+.empty-tip{display:none;text-align:center;color:var(--muted);padding:2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:var(--white)}
+
+/* 活动 / 资讯列表 */
+.news{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.news-item{display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:center}
+.news-item figure{margin:0;border-radius:12px;overflow:hidden}
+.news-item img{width:100%;height:96px;object-fit:cover}
+.news-item h3{font-size:1rem;margin-bottom:.3rem}
+.news-item p{font-size:.86rem;color:var(--muted);margin:0}
+.news-item time{font-size:.78rem;color:var(--teal);letter-spacing:.05em}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:880px}
+details{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+details:hover{border-color:#b9d8e3}
+details[open]{box-shadow:0 6px 18px rgba(15,59,87,.08);border-color:#a9cbd9}
+summary{cursor:pointer;font-weight:600;font-size:.98rem;color:var(--deep);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--teal);font-weight:700;transition:transform .2s}
+details[open] summary::after{content:"－"}
+details p{margin:.8rem 0 0;font-size:.92rem;color:var(--muted)}
+
+/* 订阅 */
+.subscribe{
+  background:linear-gradient(135deg,var(--deep) 0%,var(--teal) 100%);
+  color:#fff;border-radius:22px;padding:2.4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.subscribe h2{color:#fff}
+.subscribe p{color:#cfe6ef;margin:0}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1 1 200px;padding:.75rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;
+}
+.sub-form input::placeholder{color:#c6dee8}
+.sub-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.form-msg{font-size:.85rem;color:#ffe0bd;margin-top:.6rem;min-height:1.2em}
+
+/* 页脚 */
+.site-footer{background:#0b2a3d;color:#b9d3de;padding:3.2rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.foot-grid h4{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+.foot-grid a:hover{color:var(--accent)}
+.foot-bottom{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--deep);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#top{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:14px;border:none;
+  background:var(--deep);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:70;
+}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{transform:translateY(-3px);background:var(--deep-2)}
+#top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.4rem 0}
+  .hero-figure{order:-1}
+  .about-grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .subscribe{grid-template-columns:1fr;padding:2rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{
+    position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;
+    box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:.7rem .8rem}
+  .section-head{align-items:flex-start}
+  .plans,.gallery,.news{grid-template-columns:1fr}
+  .news-item{grid-template-columns:96px 1fr}
+  .news-item img{height:80px}
+  .pad{padding:3rem 0}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="haijiao06海角 品牌首页">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>haijiao06海角</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false">菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">品牌故事</a></li>
+      <li><a href="#plans">影像计划</a></li>
+      <li><a href="#gallery">海角作品</a></li>
+      <li><a href="#news">海角动态</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#join">加入社群</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">海岸影像创作品牌 · 2026</span>
+        <h1>haijiao06海角：把海岸线上的光，拍成可以收藏的记忆</h1>
+        <p class="lead">haijiao06海角是一支专注海岛与礁石海岸的影像创作团队。我们以「海角六号」社群为核心，长期组织潮汐观测、灯塔采风与海岸夜景拍摄，让每一次快门都有明确的主题与可复用的方法。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#plans">查看影像计划</a>
+          <a class="btn btn-ghost" href="#gallery">浏览海角作品</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>6 年</b><span>海岸拍摄经验</span></div>
+          <div><b>128 场</b><span>潮汐主题采风</span></div>
+          <div><b>2.4 万</b><span>社群影像作品</span></div>
+          <div><b>11 座</b><span>沿海合作灯塔</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=70" alt="haijiao06海角团队在清晨海岸礁石旁拍摄长曝光海浪的画面" loading="lazy">
+        <figcaption>海角六号 · 东岬礁滩 05:40 日出前的长曝光海面</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pad" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Brand Story</span>
+          <h2>为什么是 haijiao06海角</h2>
+        </div>
+        <p>「海角」二字取自海岸线上最向外延伸的那一小块陆地，也取自我们创立的六人小组编号。haijiao06海角相信，海岸影像的价值不在于器材，而在于对潮汐、光线与地形的反复理解。</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3>从一次失败的日出开始的品牌</h3>
+          <p>2019 年的一个清晨，六位摄影爱好者在同一处海角等日出，却因为潮位判断失误错过了最佳机位。回到岸边后，他们把当天的数据、机位图与光线记录整理成一份共享笔记，这份笔记后来成为 haijiao06海角影像计划的第一版拍摄手册。</p>
+          <p>如今，haijiao06海角已经形成三条稳定的创作主线：潮汐与礁石纹理、灯塔与夜间长曝、海岸人文与渔港日常。我们把这些经验拆解成可复制的流程，交给每一位加入社群的创作者，让海角题材不再依赖偶然。</p>
+          <ul class="about-list">
+            <li>潮汐与天气先行：每次出海角前先看潮位表与云量预报，减少无效等待。</li>
+            <li>机位档案化：记录经纬度、拍摄方向、最佳时段，形成可传承的海角机位库。</li>
+            <li>作品共评机制：每周一次线上评片，聚焦构图、色温与叙事完整度。</li>
+            <li>线下灯塔共创：与沿海灯塔管理方合作，保留夜间拍摄的安全与秩序。</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=70" alt="haijiao06海角品牌手册中的海岸机位手绘与潮汐记录表" loading="lazy">
+        </figure>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>168</b><span>已归档海角机位</span></div>
+        <div class="metric"><b>96%</b><span>采风成片留存率</span></div>
+        <div class="metric"><b>3 条</b><span>创作主线</span></div>
+        <div class="metric"><b>44 位</b><span>签约影像作者</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad bg-sky" id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Image Program</span>
+          <h2>haijiao06海角影像计划</h2>
+        </div>
+        <p>三个方向的长期计划，覆盖从入门到成熟的完整路径。每个计划都包含机位资料、光线时间表与一次线下共评。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="影像计划筛选">
+        <input type="search" id="planSearch" placeholder="搜索计划名称或关键词，如 灯塔 / 长曝" aria-label="搜索影像计划">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="tide">潮汐礁石</button>
+        <button class="chip" data-cat="light">灯塔夜拍</button>
+        <button class="chip" data-cat="human">渔港人文</button>
+      </div>
+      <div class="plans" id="planList">
+        <article class="card plan-card" data-cat="tide" data-title="潮汐与礁石纹理 长曝光 海角六号">
+          <figure><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角潮汐礁石计划拍摄的低潮位海岸纹理" loading="lazy"></figure>
+          <div class="plan-body">
+            <span class="tag">潮汐礁石</span>
+            <h3>潮汐与礁石纹理</h3>
+            <p>用低潮位的礁石肌理作为前景，配合 1/2 秒到 4 秒的不同快门，记录海水退去时留下的纹理层次。</p>
+            <div class="plan-meta">
+              <span>周期 8 周 · 每周机位</span>
+              <button class="like-btn" data-like="0" aria-label="为潮汐与礁石纹理计划点赞">♡ <span>128</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card plan-card" data-cat="light" data-title="灯塔夜拍 星空 长曝 海角">
+          <figure><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角灯塔夜拍计划中灯塔光束与银河同框的夜景" loading="lazy"></figure>
+          <div class="plan-body">
+            <span class="tag">灯塔夜拍</span>
+            <h3>灯塔与夜间长曝</h3>
+            <p>研究灯塔旋转周期与曝光时长的关系，在安全范围内完成光束轨迹、海面雾化与星空的三重曝光组合。</p>
+            <div class="plan-meta">
+              <span>周期 6 周 · 夜拍准入</span>
+              <button class="like-btn" data-like="0" aria-label="为灯塔与夜间长曝计划点赞">♡ <span>214</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card plan-card" data-cat="human" data-title="渔港人文 早市 海角六号">
+          <figure><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角渔港人文计划记录的清晨渔港作业场景" loading="lazy"></figure>
+          <div class="plan-body">
+            <span class="tag">渔港人文</span>
+            <h3>渔港人文与日常</h3>
+            <p>把镜头对准清晨四点的码头、修补渔网的老人与归港的渔船，用纪实视角补全海岸影像的温度。</p>
+            <div class="plan-meta">
+              <span>周期 10 周 · 纪实工作坊</span>
+              <button class="like-btn" data-like="0" aria-label="为渔港人文与日常计划点赞">♡ <span>96</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Selected Works</span>
+          <h2>海角作品集</h2>
+        </div>
+        <p>以下作品均由 haijiao06海角社群作者在海角六号机位库范围内完成，附有拍摄时段与光线条件说明。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="作品标签筛选">
+        <button class="chip active" data-tag="all">全部作品</button>
+        <button class="chip" data-tag="日出">日出</button>
+        <button class="chip" data-tag="长曝">长曝</button>
+        <button class="chip" data-tag="夜景">夜景</button>
+      </div>
+      <div class="gallery" id="workList">
+        <article class="shot" data-tags="日出 长曝" data-title="东岬礁滩日出长曝">
+          <figure><img src="https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角作品：东岬礁滩日出时海面呈丝绸状的长曝光照片" loading="lazy"></figure>
+          <div class="shot-body">
+            <h3>东岬礁滩 · 05:40</h3>
+            <p>日出前 20 分钟开始曝光，8 秒快门，海面雾化，礁石纹理清晰。</p>
+            <div class="shot-actions">
+              <button class="mini-btn fav" data-fav="0" aria-label="收藏东岬礁滩日出长曝作品">☆ 收藏</button>
+              <button class="mini-btn" data-copy="东岬礁滩日出长曝" aria-label="复制东岬礁滩作品链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-tags="夜景 长曝" data-title="北灯塔光束与银河">
+          <figure><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角作品：北灯塔光束扫过夜空的夜间长曝光照片" loading="lazy"></figure>
+          <div class="shot-body">
+            <h3>北灯塔 · 光束与银河</h3>
+            <p>利用灯塔 12 秒旋转周期，叠合 30 秒曝光，保留光束层次与星点。</p>
+            <div class="shot-actions">
+              <button class="mini-btn" data-fav="0" aria-label="收藏北灯塔光束与银河作品">☆ 收藏</button>
+              <button class="mini-btn" data-copy="北灯塔光束与银河" aria-label="复制北灯塔作品链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-tags="日出" data-title="渔港清晨归船">
+          <figure><img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角作品：渔港清晨薄雾中归航渔船的柔和光影" loading="lazy"></figure>
+          <div class="shot-body">
+            <h3>渔港清晨 · 归船</h3>
+            <p>薄雾天拍摄，保留船体的低饱和色彩，突出码头反射的暖光。</p>
+            <div class="shot-actions">
+              <button class="mini-btn" data-fav="0" aria-label="收藏渔港清晨归船作品">☆ 收藏</button>
+              <button class="mini-btn" data-copy="渔港清晨归船" aria-label="复制渔港作品链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-tags="夜景" data-title="礁石潮池星空">
+          <figure><img src="https://images.unsplash.com/photo-1454391304352-2bf4678b1a7a?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角作品：退潮后潮池倒映星空的低角度夜景照片" loading="lazy"></figure>
+          <div class="shot-body">
+            <h3>潮池 · 倒映星空</h3>
+            <p>低角度贴近水面，用潮池作为天然镜面，记录海角夜色。</p>
+            <div class="shot-actions">
+              <button class="mini-btn" data-fav="0" aria-label="收藏潮池倒映星空作品">☆ 收藏</button>
+              <button class="mini-btn" data-copy="潮池倒映星空" aria-label="复制潮池作品链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-tags="长曝" data-title="海岸公路慢门车流">
+          <figure><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角作品：海岸公路上慢门记录的蓝色暮光车流" loading="lazy"></figure>
+          <div class="shot-body">
+            <h3>海岸公路 · 暮光车流</h3>
+            <p>暮光时刻 6 秒慢门，海角公路的车灯与海面蓝调形成对比。</p>
+            <div class="shot-actions">
+              <button class="mini-btn" data-fav="0" aria-label="收藏海岸公路慢门车流作品">☆ 收藏</button>
+              <button class="mini-btn" data-copy="海岸公路慢门车流" aria-label="复制海岸公路作品链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-tags="日出 夜景" data-title="礁石上的第一缕光">
+          <figure><img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=800&q=70" alt="haijiao06海角作品：第一缕阳光落在礁石群上的高反差日出照片" loading="lazy"></figure>
+          <div class="shot-body">
+            <h3>礁石 · 第一缕光</h3>
+            <p>逆光剪影与金色反光同时保留，突出海角地形轮廓。</p>
+            <div class="shot-actions">
+              <button class="mini-btn" data-fav="0" aria-label="收藏礁石第一缕光作品">☆ 收藏</button>
+              <button class="mini-btn" data-copy="礁石第一缕光" aria-label="复制礁石第一缕光作品链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的作品，换一个标签试试。</p>
+    </div>
+  </section>
+
+  <section class="pad bg-sand" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Newsroom</span>
+          <h2>haijiao06海角动态</h2>
+        </div>
+        <p>计划进度、机位开放与社群活动，都会在这里第一时间更新。</p>
+      </div>
+      <div class="news">
+        <article class="card news-item">
+          <figure><img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=400&q=70" alt="haijiao06海角东岬灯塔夜间共创活动集合现场" loading="lazy"></figure>
+          <div>
+            <time datetime="2026-12-18">2026-12-18</time>
+            <h3>东岬灯塔冬季夜拍季开放报名</h3>
+            <p>12 月底至次年 1 月，东岬灯塔将在气象条件允许的夜晚开放 6 个夜拍时段，面向海角六号社群成员优先报名。</p>
+          </div>
+        </article>
+        <article class="card news-item">
+          <figure><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=400&q=70" alt="haijiao06海角潮汐礁石计划评片会现场投影画面" loading="lazy"></figure>
+          <div>
+            <time datetime="2026-12-05">2026-12-05</time>
+            <h3>潮汐与礁石纹理计划完成第六轮评片</h3>
+            <p>本轮评片聚焦低潮位前景的选择逻辑，共提交 74 组作品，最终 18 组进入机位档案库。</p>
+          </div>
+        </article>
+        <article class="card news-item">
+          <figure><img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=400&q=70" alt="haijiao06海角新机位库中的海角地形测绘记录" loading="lazy"></figure>
+          <div>
+            <time datetime="2026-11-22">2026-11-22</time>
+            <h3>机位库新增 12 处海角观测点</h3>
+            <p>新点位集中在南段礁滩与两处封闭灯塔外侧，均已完成安全评估与最佳时段标注。</p>
+          </div>
+        </article>
+        <article class="card news-item">
+          <figure><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=70" alt="haijiao06海角渔港纪实工作坊的交流场景" loading="lazy"></figure>
+          <div>
+            <time datetime="2026-11-08">2026-11-08</time>
+            <h3>渔港人文工作坊开启冬季档期</h3>
+            <p>冬季档期共 10 周，内容覆盖码头纪实、人物沟通与组照叙事，欢迎首次尝试人文题材的创作者加入。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">FAQ</span>
+          <h2>关于 haijiao06海角的常见问题</h2>
+        </div>
+        <p>如果你是第一次接触海角题材影像，下面这些问题也许能帮你更快进入状态。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>haijiao06海角适合零基础的摄影爱好者吗？</summary>
+          <p>适合。我们的三个影像计划都从机位安全、潮汐判断与基础曝光开始讲起，不预设器材门槛。你只需要一台能手动曝光的相机或手机，以及愿意在清晨多等二十分钟的耐心。</p>
+        </details>
+        <details>
+          <summary>海角拍摄最大的风险是什么，社群如何规避？</summary>
+          <p>主要风险来自涨潮时的礁石湿滑与夜间灯塔周边的视线遮挡。海角六号在每次出海角前都会公布潮位与撤离路线，夜拍必须两人以上结伴，并全程开启头灯。</p>
+        </details>
+        <details>
+          <summary>加入社群后能得到哪些具体资料？</summary>
+          <p>包括机位档案、潮汐时间表、光线时段建议、评片记录模板，以及每月一次的线上共评与线下灯塔共创名额。所有资料都会随计划进度持续更新。</p>
+        </details>
+        <details>
+          <summary>海角作品可以用于商业合作吗？</summary>
+          <p>社群作者的署名权始终归作者本人。若涉及品牌或机构使用，我们会先取得作者书面同意，并在合作页面标注 haijiao06海角的原始机位来源与拍摄时段信息。</p>
+        </details>
+        <details>
+          <summary>如何预约下一次线下采风？</summary>
+          <p>在页面下方的社群入口留下邮箱即可获得补位通知。线下采风每场上限 12 人，名额按报名顺序与安全培训完成情况确认。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad bg-sky" id="join">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <span class="kicker" style="color:#ffd7a8">Join Us</span>
+          <h2>加入 haijiao06海角社群</h2>
+          <p>留下你的邮箱，我们会发送下一期海角六号采风的时间表、机位清单与评片会安排。每期仅开放少量名额，优先通知社群成员。</p>
+        </div>
+        <div>
+          <form class="sub-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="请输入你的邮箱" aria-label="订阅邮箱" required>
+            <button class="btn btn-primary" type="submit">预约名额</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>haijiao06海角</h4>
+        <p style="font-size:.9rem;margin:0">海岛与礁石海岸影像创作品牌，以海角六号社群为核心，长期记录潮汐、灯塔与渔港的光线变化。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#plans">影像计划</a></li>
+          <li><a href="#gallery">海角作品</a></li>
+          <li><a href="#news">海角动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>创作主线</h4>
+        <ul>
+          <li><a href="#plans">潮汐与礁石纹理</a></li>
+          <li><a href="#plans">灯塔与夜间长曝</a></li>
+          <li><a href="#plans">渔港人文与日常</a></li>
+          <li><a href="#faq">拍摄安全须知</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 haijiao06海角 · 海岸影像创作品牌</span>
+      <span>海角六号 · 让每一次海角拍摄都有方法</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  // 回到顶部 & 进度条
+  var topBtn = document.getElementById('top');
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    topBtn.classList.toggle('show', y > 420);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(span.textContent, 10);
+      var on = btn.classList.toggle('on');
+      span.textContent = on ? n + 1 : n - 1;
+      btn.firstChild.textContent = on ? '♥ ' : '♡ ';
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('fav');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入你的海角收藏夹' : '已取消收藏');
+    });
+  });
+
+  // 复制链接
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = 'https://www.haijiao06.example/work/' + encodeURIComponent(btn.dataset.copy);
+      function done(){ showToast('作品链接已复制到剪贴板'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+      }else{
+        fallback(text, done);
+      }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+
+  // 计划搜索 + 分类筛选
+  var planList = document.getElementById('planList');
+  var planCards = Array.prototype.slice.call(planList.querySelectorAll('.plan-card'));
+  var planSearch = document.getElementById('planSearch');
+  var planChips = document.querySelectorAll('[data-cat]');
+  var currentCat = 'all';
+  function filterPlans(){
+    var q = planSearch.value.trim().toLowerCase();
+    planCards.forEach(function(card){
+      var okCat = currentCat === 'all' || card.dataset.cat === currentCat;
+      var okQ = !q || card.dataset.title.toLowerCase().indexOf(q) > -1 || card.querySelector('h3').textContent.toLowerCase().indexOf(q) > -1;
+      card.style.display = (okCat && okQ) ? '' : 'none';
+    });
+  }
+  planChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      planChips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.cat;
+      filterPlans();
+    });
+  });
+  var searchTimer;
+  planSearch.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(filterPlans, 120);
+  });
+
+  // 作品标签筛选
+  var workList = document.getElementById('workList');
+  var shots = Array.prototype.slice.call(workList.querySelectorAll('.shot'));
+  var tagChips = document.querySelectorAll('[data-tag]');
+  var emptyTip = document.getElementById('emptyTip');
+  tagChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      tagChips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var tag = chip.dataset.tag;
+      var visible = 0;
+      shots.forEach(function(shot){
+        var show = tag === 'all' || shot.dataset.tags.indexOf(tag) > -1;
+        shot.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      emptyTip.style.display = visible === 0 ? 'block' : 'none';
+    });
+  });
+
+  // 订阅表单
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      formMsg.textContent = '请输入有效的邮箱地址，以便接收海角六号采风通知。';
+      formMsg.style.color = '#ffd0a8';
+      subEmail.focus();
+      return;
+    }
+    formMsg.textContent = '预约成功，下一期 haijiao06海角采风时间表将发送至 ' + v + '。';
+    formMsg.style.color = '#ffe0bd';
+    subEmail.value = '';
+    showToast('已收到你的预约，请留意邮箱');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.haijiao06.example/#brand",
+      "name": "haijiao06海角",
+      "alternateName": "海角六号",
+      "url": "https://www.haijiao06.example/",
+      "description": "haijiao06海角是海岛与礁石海岸影像创作品牌，长期组织潮汐观测、灯塔夜拍与渔港人文创作。",
+      "foundingDate": "2019",
+      "areaServed": "中国大陆沿海地区",
+      "slogan": "让每一次海角拍摄都有方法"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.haijiao06.example/#site",
+      "url": "https://www.haijiao06.example/",
+      "name": "haijiao06海角官网",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://www.haijiao06.example/#brand" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.haijiao06.example/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "haijiao06海角适合零基础的摄影爱好者吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "适合。三类影像计划均从机位安全、潮汐判断与基础曝光讲起，不预设器材门槛。" }
+        },
+        {
+          "@type": "Question",
+          "name": "海角拍摄最大的风险是什么，社群如何规避？",
+          "acceptedAnswer": { "@type": "Answer", "text": "主要风险是涨潮时礁石湿滑与夜间灯塔周边视线遮挡。每次出海角前公布潮位与撤离路线，夜拍需两人以上结伴并开启头灯。" }
+        },
+        {
+          "@type": "Question",
+          "name": "海角作品可以用于商业合作吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "署名权归作者本人，涉及商业使用会先取得作者书面同意，并标注原始机位来源与拍摄时段。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
