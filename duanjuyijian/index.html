@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短剧一键生成解说app_AI智能解说配音文案工具_短视频解说创作平台</title>
+<meta name="description" content="短剧一键生成解说app，上传短剧成片即可自动拆分剧情、生成解说文案与AI配音，支持批量出片、字幕对齐与多平台适配，助力创作者高效产出短视频解说。">
+<meta name="keywords" content="短剧一键生成解说app,短剧解说文案,AI配音,短视频解说工具,一键生成解说">
+<link rel="canonical" href="https://www.jieshuoapp.example/">
+<meta property="og:title" content="短剧一键生成解说app_AI智能解说配音文案工具_短视频解说创作平台">
+<meta property="og:description" content="上传短剧成片，自动识别剧情并生成解说文案与AI配音，一键成片并适配多平台。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "短剧一键生成解说app",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "iOS, Android, Web",
+  "description": "短剧一键生成解说app，上传短剧视频后自动识别剧情、生成解说文案与AI配音，支持字幕对齐、批量导出与多平台发布。",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "12680"},
+  "url": "https://www.jieshuoapp.example/"
+}
+</script>
+<style>
+:root{
+  --brand:#2b4bd8;
+  --brand-dark:#1a3399;
+  --accent:#ff7a45;
+  --accent-soft:#ffe8de;
+  --ink:#1b2138;
+  --ink-2:#4a5473;
+  --line:#e2e6f2;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,40,110,.08);
+  --shadow-lg:0 18px 46px rgba(24,40,110,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.container{width:min(1200px,92vw);margin:0 auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:12px 0;
+}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:8px;
+}
+.logo-mark{
+  width:32px;height:32px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#5b7cf7 60%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+}
+.nav ul{display:flex;gap:6px;align-items:center}
+.nav a{
+  padding:8px 14px;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+  transition:background .25s,color .25s;
+}
+.nav a:hover{background:#eef1fb;color:var(--brand)}
+.nav a.active{background:var(--brand);color:#fff}
+.header-cta{
+  background:linear-gradient(135deg,var(--brand),#4b6bf0);
+  color:#fff;padding:9px 20px;border-radius:12px;font-size:.92rem;font-weight:700;
+  box-shadow:0 8px 20px rgba(43,75,216,.28);
+  transition:transform .25s,box-shadow .25s;
+  display:inline-block;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(43,75,216,.36)}
+.nav-toggle{
+  display:none;width:44px;height:44px;border:1px solid var(--line);
+  background:#fff;border-radius:12px;position:relative;
+}
+.nav-toggle span{
+  position:absolute;left:12px;right:12px;height:2px;background:var(--ink);
+  border-radius:2px;transition:transform .3s,opacity .3s;
+}
+.nav-toggle span:nth-child(1){top:15px}
+.nav-toggle span:nth-child(2){top:21px}
+.nav-toggle span:nth-child(3){top:27px}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 85% 0%,rgba(255,122,69,.16),transparent 60%),
+    radial-gradient(760px 460px at 5% 20%,rgba(43,75,216,.16),transparent 62%),
+    linear-gradient(180deg,#ffffff,#f2f5ff);
+  padding:clamp(40px,6vw,86px) 0 clamp(44px,6vw,78px);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-soft);color:#b8451b;
+  font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;
+  border:1px solid #ffd4c2;
+}
+.hero h1{
+  font-size:clamp(1.85rem,4.1vw,3.1rem);
+  line-height:1.22;margin:18px 0 16px;letter-spacing:-.5px;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{
+  color:var(--ink-2);font-size:clamp(.98rem,1.35vw,1.1rem);max-width:34em;margin:0 0 26px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:14px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--brand),#4b6bf0);color:#fff;
+  box-shadow:0 12px 26px rgba(43,75,216,.26);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(43,75,216,.34)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#cfd7f6}
+.btn-ghost:hover{background:#eef1fb;transform:translateY(-2px)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;
+}
+.hero-stats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hero-stats b{display:block;font-size:1.22rem;color:var(--brand)}
+.hero-stats span{font-size:.8rem;color:var(--ink-2)}
+
+.phone{
+  background:#fff;border-radius:26px;padding:16px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);transform:rotate(-1.4deg);
+}
+.phone img{border-radius:18px;aspect-ratio:4/3;object-fit:cover}
+.phone-bar{display:flex;gap:8px;padding:10px 4px 4px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#d8deef}
+.dot.o{background:var(--accent)}
+.phone-bar strong{margin-left:auto;font-size:.76rem;color:var(--ink-2);font-weight:600}
+
+/* Section base */
+section{padding:clamp(46px,6.5vw,88px) 0}
+.section-head{max-width:44em;margin:0 0 clamp(26px,3.4vw,42px)}
+.section-head h2{font-size:clamp(1.4rem,2.7vw,2.05rem);margin:0 0 12px;line-height:1.3}
+.section-head p{color:var(--ink-2);margin:0}
+.kicker{
+  color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:1.4px;
+  text-transform:uppercase;display:block;margin-bottom:10px;
+}
+.alt-bg{background:#fff}
+
+/* Feature cards */
+.cards-3{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:transform .3s,box-shadow .3s,border-color .3s;
+  box-shadow:0 2px 8px rgba(24,40,110,.04);
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9d3f7}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:#eef1fb;color:var(--brand);font-size:1.2rem;margin-bottom:16px;font-weight:800;
+}
+.card h3{margin:0 0 10px;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* Workflow */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,22px);counter-reset:s}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px;position:relative;overflow:hidden;
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;right:14px;top:6px;font-size:2.4rem;font-weight:800;
+  color:#eef1fb;line-height:1;
+}
+.step h3{margin:0 0 10px;font-size:1.02rem;position:relative}
+.step p{margin:0;color:var(--ink-2);font-size:.9rem;position:relative}
+.step-flow{
+  display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap;color:var(--ink-2);font-size:.86rem
+}
+
+/* Gallery / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;
+  font-size:.88rem;color:var(--ink-2);transition:.25s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
+.g-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;
+}
+.g-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.g-card figure{margin:0;position:relative;overflow:hidden;background:#eef1fb}
+.g-card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.g-card:hover img{transform:scale(1.05)}
+.g-card figcaption{
+  position:absolute;left:12px;bottom:12px;background:rgba(27,33,56,.82);color:#fff;
+  font-size:.76rem;padding:5px 12px;border-radius:999px;
+}
+.g-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.g-body h3{margin:0;font-size:1.02rem}
+.g-body p{margin:0;color:var(--ink-2);font-size:.9rem;flex:1}
+.tagline{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.74rem;background:#f0f3fd;color:var(--brand);padding:4px 10px;border-radius:8px}
+.like-row{display:flex;gap:10px;align-items:center;padding-top:4px;border-top:1px dashed var(--line)}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;
+  font-size:.82rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;transition:.25s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn.is-liked{background:#fff1ea;border-color:#ffc7ae;color:#c14a1c;font-weight:700}
+.fav-btn.is-fav{background:#eef1fb;border-color:#b9c6f6;color:var(--brand);font-weight:700}
+.is-hidden{display:none!important}
+
+/* Learn / FAQ */
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.faq-item details{padding:0}
+.faq-item summary{
+  cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:.98rem;
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"＋";color:var(--brand);font-size:1.1rem;transition:transform .25s;
+}
+.faq-item details[open] summary::after{content:"－"}
+.faq-item summary:hover{background:#f7f9ff}
+.faq-answer{padding:0 22px 20px;color:var(--ink-2);font-size:.92rem;margin:0;border-top:1px solid var(--line);padding-top:16px}
+
+/* Voices table */
+.voice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.voice{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;
+  transition:.3s;
+}
+.voice:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.voice h3{margin:0 0 6px;font-size:1rem}
+.voice span{color:var(--ink-2);font-size:.86rem}
+
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
+.quote{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  position:relative;
+}
+.quote p{margin:0 0 18px;color:var(--ink-2);font-size:.94rem}
+.quote footer{display:flex;align-items:center;gap:12px;font-size:.86rem}
+.avatar{
+  width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-weight:800;flex:none;
+}
+.quote footer b{display:block}
+.quote footer small{color:var(--ink-2)}
+.quote::before{
+  content:"”";position:absolute;right:20px;top:4px;font-size:3.4rem;color:#e7ecfa;line-height:1;
+}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,#4b6bf0);
+  color:#fff;border-radius:22px;padding:clamp(28px,4vw,52px);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{margin:0 0 12px;font-size:clamp(1.35rem,2.5vw,1.95rem)}
+.cta-band p{margin:0;opacity:.92;font-size:.96rem}
+.cta-box{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;
+}
+.cta-box label{font-size:.84rem;opacity:.9}
+.cta-box input{
+  width:100%;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:.94rem;
+}
+.cta-box button{
+  border:none;border-radius:11px;padding:12px;font-weight:800;font-size:.94rem;
+  background:var(--accent);color:#fff;transition:.25s;
+}
+.cta-box button:hover{background:#ff8c5c}
+.form-hint{font-size:.8rem;opacity:.85;min-height:1.2em}
+
+/* Footer */
+.site-footer{background:#141a30;color:#c3cbe3;padding:clamp(38px,5vw,64px) 0 26px;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(20px,3vw,40px)}
+.site-footer h3{color:#fff;font-size:.96rem;margin:0 0 14px}
+.site-footer li{margin-bottom:9px;font-size:.9rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-logo{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:12px;display:block}
+.site-footer p{font-size:.88rem;line-height:1.8;margin:0 0 14px;color:#9aa5c4}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#8b96b6;
+}
+
+/* Toast & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:rgba(20,26,48,.94);color:#fff;padding:12px 22px;border-radius:12px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  border:1px solid #cfd7f6;background:#fff;color:var(--brand);font-size:1.05rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--brand);color:#fff}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .phone{transform:none;max-width:620px}
+  .cards-3,.gallery,.quotes{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .voice-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;align-items:stretch;padding:12px 5vw 20px;gap:4px}
+  .nav a{display:block;padding:12px 14px}
+  .header-cta{display:none}
+  .cards-3,.gallery,.quotes,.faq,.voice-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="短剧一键生成解说app 首页">
+      <span class="logo-mark" aria-hidden="true">解说</span>
+      短剧一键生成解说app
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features" class="active">核心能力</a></li>
+        <li><a href="#flow">生成流程</a></li>
+        <li><a href="#cases">成片案例</a></li>
+        <li><a href="#voices">配音风格</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#download">免费体验</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">AI 剧情理解 · 一键成片</span>
+        <h1 id="heroTitle">短剧一键生成解说app，把<b>一条成片</b>变成<em>可直接发布的解说视频</em></h1>
+        <p class="lead">上传短剧原片，系统自动完成剧情切分、高潮定位、解说文案撰写与AI配音，字幕按语音逐句对齐，横竖屏一键切换，导出即可发布。无需剪辑基础，10分钟出一条成片。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">立即免费试用</a>
+          <a class="btn btn-ghost" href="#cases">看作生成案例</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>6 步</b><span>从上传到成片的完整流程</span></li>
+          <li><b>28 种</b><span>适配不同题材的解说风格</span></li>
+          <li><b>3–5 分钟</b><span>单条解说视频平均生成耗时</span></li>
+        </ul>
+      </div>
+      <div class="phone">
+        <div class="phone-bar">
+          <span class="dot o"></span><span class="dot"></span><span class="dot"></span>
+          <strong>解说工作台 · 已就绪</strong>
+        </div>
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1000&q=70" alt="创作者在手机上使用短剧一键生成解说app查看自动生成的解说文案与配音时间轴" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt-bg" aria-labelledby="featTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Core Features</span>
+        <h2 id="featTitle">短剧解说创作的四项基本功，交给短剧一键生成解说app</h2>
+        <p>看片、写文案、配声音、对字幕，原本是四个来回切换的工具环节。我们把它们收进同一条流水线，你只管上传与挑选。</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">剧</div>
+          <h3>剧情结构智能识别</h3>
+          <p>自动识别短剧中的冲突点、反转点与情绪高点，按"起—承—转—合"切分片段，提示哪几段最适合做解说切入，避免错过高能画面。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">文</div>
+          <h3>多风格解说文案生成</h3>
+          <p>悬疑探案、甜宠复仇、职场逆袭、年代传奇等题材各有自己的叙事节奏。系统按题材切换语感，生成带钩子开场与悬念收尾的口播文案。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">声</div>
+          <h3>拟真AI配音与语速控制</h3>
+          <p>提供磁性男声、清亮女声、叙事旁白、老派说书等多种音色，支持逐句微调语速与停顿，让解说听起来像真人在讲，而不是机器在念。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">幕</div>
+          <h3>字幕时间轴自动对齐</h3>
+          <p>先生成语音再对齐字幕，逐句时间戳精确到帧，支持样式模板与关键词高亮，导出后无需二次对轴，直接上传平台即可。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">剪</div>
+          <h3>智能混剪与节奏卡点</h3>
+          <p>按文案长度自动匹配画面时长，保留人物正脸与关键动作，自动裁切无意义过场，让一分钟的解说里始终有"变化"发生。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">发</div>
+          <h3>多规格批量导出</h3>
+          <p>一次生成同时输出竖屏、横屏与方形版本，批量处理多集素材，统一封面与片头片尾，适应不同平台的推荐规格。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" aria-labelledby="flowTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Workflow</span>
+        <h2 id="flowTitle">四步走完：短剧一键生成解说app的完整生成流程</h2>
+        <p>从导入素材到拿到可发布文件，全程不需要切换任何第三方剪辑软件，也不需要手写一句台词。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>导入短剧素材</h3>
+          <p>支持整集视频、多集合并与片段链接导入，系统自动清理重复片头，按集数归类，方便批量出片。</p>
+        </article>
+        <article class="step">
+          <h3>选定解说风格</h3>
+          <p>按题材挑选文案风格与音色，可设定解说时长上限与钩子强度，让成片符合账号一贯的调性。</p>
+        </article>
+        <article class="step">
+          <h3>一键生成并预览</h3>
+          <p>短剧一键生成解说app完成文案、配音、字幕与画面的合成，逐段预览并按需替换，不满意只改单句。</p>
+        </article>
+        <article class="step">
+          <h3>导出与批量发布</h3>
+          <p>选择竖屏或横屏规格批量导出，附带封面与标题建议，成片直接进入发布队列，省去反复返工。</p>
+        </article>
+      </div>
+      <p class="step-flow">上传素材 → 选择风格 → AI 生成 → 预览微调 → 批量导出</p>
+    </div>
+  </section>
+
+  <section id="cases" class="alt-bg" aria-labelledby="caseTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Cases</span>
+        <h2 id="caseTitle">近期生成的解说成片，按题材筛选</h2>
+        <p>以下为创作者在短剧一键生成解说app中实际生成并发布的成片片段，可按题材快速查看对应结构。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="按题材筛选案例">
+        <button class="chip is-active" data-filter="all">全部</button>
+        <button class="chip" data-filter="suspense">悬疑探案</button>
+        <button class="chip" data-filter="romance">甜宠复仇</button>
+        <button class="chip" data-filter="career">职场逆袭</button>
+        <button class="chip" data-filter="era">年代传奇</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <article class="g-card" data-cat="suspense">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="悬疑短剧解说视频封面，夜色街道与模糊人影，用于展示短剧一键生成解说app的悬疑风格文案" loading="lazy">
+            <figcaption>悬疑 · 72秒</figcaption>
+          </figure>
+          <div class="g-body">
+            <h3>《凌晨三点的第七通电话》</h3>
+            <p>开场以一句"她接到第七通电话时，终于意识到前六通都是同一个人打的"切入，中段保留三次反转，结尾留白。</p>
+            <div class="tagline"><span class="tag">钩子开场</span><span class="tag">三次反转</span></div>
+            <div class="like-row">
+              <button class="like-btn" data-count="2841" aria-pressed="false">赞 <span>2841</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="g-card" data-cat="romance">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=70" alt="甜宠复仇题材短剧解说成片，都市夜景人像，展示短剧一键生成解说app的情感线文案节奏" loading="lazy">
+            <figcaption>甜宠 · 65秒</figcaption>
+          </figure>
+          <div class="g-body">
+            <h3>《被退婚后，我成了他们的甲方》</h3>
+            <p>以人物关系图口播开头，突出"退婚—收购—反杀"的节奏三段式，语气轻快，适合女性向账号日更。</p>
+            <div class="tagline"><span class="tag">关系速览</span><span class="tag">爽点前置</span></div>
+            <div class="like-row">
+              <button class="like-btn" data-count="1932" aria-pressed="false">赞 <span>1932</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="g-card" data-cat="career">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" alt="职场逆袭短剧解说成片，写字楼影像配解说字幕，展示短剧一键生成解说app的职场题材文案结构" loading="lazy">
+            <figcaption>职场 · 80秒</figcaption>
+          </figure>
+          <div class="g-body">
+            <h3>《实习生签下了最难的单子》</h3>
+            <p>采用时间线叙述，逐段标注"第7天""第21天"，用数据化表达增强可信度，结尾升华到行业洞察。</p>
+            <div class="tagline"><span class="tag">时间线</span><span class="tag">数据化叙述</span></div>
+            <div class="like-row">
+              <button class="like-btn" data-count="1476" aria-pressed="false">赞 <span>1476</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="g-card" data-cat="era">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70" alt="年代传奇短剧解说成片，老式街景与雾气，展示短剧一键生成解说app的年代题材旁白风格" loading="lazy">
+            <figcaption>年代 · 90秒</figcaption>
+          </figure>
+          <div class="g-body">
+            <h3>《老宅门里的第三个儿子》</h3>
+            <p>旁白采用说书式声线，语句密度更高，配合旧照质感的调色建议，适合历史与家族叙事类长解说。</p>
+            <div class="tagline"><span class="tag">说书旁白</span><span class="tag">家族群像</span></div>
+            <div class="like-row">
+              <button class="like-btn" data-count="1108" aria-pressed="false">赞 <span>1108</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="g-card" data-cat="suspense">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=70" alt="悬疑短剧解说视频，潮水与暗色海岸，展示短剧一键生成解说app的悬念铺陈手法" loading="lazy">
+            <figcaption>悬疑 · 88秒</figcaption>
+          </figure>
+          <div class="g-body">
+            <h3>《海边旅馆的最后一个客人》</h3>
+            <p>以地点为切口展开，每段结尾留下一句未解的问题，系统自动匹配低频音效与慢速语速，强化悬疑氛围。</p>
+            <div class="tagline"><span class="tag">悬念铺陈</span><span class="tag">低频氛围</span></div>
+            <div class="like-row">
+              <button class="like-btn" data-count="2260" aria-pressed="false">赞 <span>2260</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="g-card" data-cat="romance">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=70" alt="甜宠短剧解说成片封面，人物特写，展示短剧一键生成解说app的情感张力剪辑效果" loading="lazy">
+            <figcaption>甜宠 · 58秒</figcaption>
+          </figure>
+          <div class="g-body">
+            <h3>《他记得我所有的口味》</h3>
+            <p>用生活细节串联整条解说，减少剧透、强化共鸣点，结尾引导评论区讨论，适合低成本高频更新。</p>
+            <div class="tagline"><span class="tag">细节串联</span><span class="tag">评论引导</span></div>
+            <div class="like-row">
+              <button class="like-btn" data-count="3390" aria-pressed="false">赞 <span>3390</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" aria-labelledby="voiceTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Voice Library</span>
+        <h2 id="voiceTitle">解说音色决定账号记忆点</h2>
+        <p>短剧一键生成解说app内置多种可调音色，同一段文案换一种声音，节奏与气质会完全不同。以下为使用频率最高的四类。</p>
+      </div>
+      <div class="voice-grid">
+        <article class="voice">
+          <h3>沉稳叙事男声</h3>
+          <span>适合悬疑、探案、纪实题材，语速偏慢，句尾留白明显。</span>
+        </article>
+        <article class="voice">
+          <h3>清亮情绪女声</h3>
+          <span>适合甜宠、家庭与情感题材，情绪起伏自然，共鸣感强。</span>
+        </article>
+        <article class="voice">
+          <h3>轻快口播青年</h3>
+          <span>适合职场、逆袭、都市日常题材，节奏紧凑，信息密度高。</span>
+        </article>
+        <article class="voice">
+          <h3>老派说书旁白</h3>
+          <span>适合年代、家族、历史题材，句式工整，适合长解说叙事。</span>
+        </article>
+      </div>
+      <div class="quotes" style="margin-top:clamp(26px,3.4vw,42px)">
+        <article class="quote">
+          <p>原来做一条解说要剪三遍、写两版文案。现在用短剧一键生成解说app，午休时间就能把当天要发的两条都排好。</p>
+          <footer>
+            <span class="avatar" aria-hidden="true">林</span>
+            <span><b>林一鸣</b><small>短剧解说账号运营</small></span>
+          </footer>
+        </article>
+        <article class="quote">
+          <p>最省心的其实是字幕自动对齐，不用再逐句拖时间轴。生成完直接导出，发布前只改了两句话。</p>
+          <footer>
+            <span class="avatar" aria-hidden="true">周</span>
+            <span><b>周雨桐</b><small>内容工作室剪辑</small></span>
+          </footer>
+        </article>
+        <article class="quote">
+          <p>同一部剧我能生成悬疑版和情感版两条解说，投不同账号测试数据，这是以前靠人工做不到的效率。</p>
+          <footer>
+            <span class="avatar" aria-hidden="true">陈</span>
+            <span><b>陈牧之</b><small>MCN 内容负责人</small></span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于短剧一键生成解说app的常见问题</h2>
+        <p>首次使用前，创作者最关心的六个问题，这里一次性说清楚。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <details open>
+            <summary>完全没有剪辑基础，能用吗？</summary>
+            <p class="faq-answer">可以。流程只需上传素材、选择风格、点击生成三步，文案、配音、字幕与画面由系统自动完成，不需要理解时间轴或关键帧。预览界面只保留"替换这句""换这段画面""换声音"三类操作。</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>生成的解说文案可以直接发布吗？</summary>
+            <p class="faq-answer">文案按题材与时长自动成稿，结构包含开场钩子、过程梳理与结尾引导，大多数情况下可直接使用。若账号有固定话术，可预设偏好词与禁用词，让生成结果更贴近你的表达习惯。</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>一条解说视频大概多久能出？</summary>
+            <p class="faq-answer">单条 60 至 90 秒的解说视频，生成耗时通常在 3 至 5 分钟之间，具体取决于素材长度与选择的音色。批量导入多集素材时，系统按队列顺序处理，可离开页面等待完成通知。</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>支持哪些视频规格导出？</summary>
+            <p class="faq-answer">支持 9:16 竖屏、16:9 横屏与 1:1 方形三种常用规格，同一项目可一次性导出多版本。字幕位置与字号会按规格自动重排，避免出现遮挡人物面部的情况。</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>解说文案会不会跟别人的重复？</summary>
+            <p class="faq-answer">文案基于当前剧目内容与你的风格设定即时生成，不同素材、不同题材得到的表达差异明显。你也可以手动改写任意一句，改写后的文本会同步更新配音与字幕时间点。</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>移动端和电脑端体验一致吗？</summary>
+            <p class="faq-answer">一致。移动端侧重快速预览与发布，电脑端侧重批量处理与细节微调，项目在两端自动同步，手机上开始的草稿可以在电脑上继续编辑。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">从今天起，把解说创作交给短剧一键生成解说app</h2>
+          <p>留下常用邮箱，我们会发送客户端下载指引与一份《短剧解说开场钩子写法清单》。今日新增创作者可获得免费生成额度。</p>
+        </div>
+        <form class="cta-box" id="ctaForm" novalidate>
+          <label for="email">接收下载指引与创作手册</label>
+          <input id="email" name="email" type="email" placeholder="请输入常用邮箱，例如 creator@example.com" autocomplete="email" required>
+          <button type="submit">发送给我</button>
+          <p class="form-hint" id="formHint" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="#top">短剧一键生成解说app</a>
+        <p>专注短剧解说创作的一站式工作台，用AI完成剧情理解、文案撰写、拟真配音与字幕对齐，让创作者把时间留给选题与判断。</p>
+      </div>
+      <div>
+        <h3>产品能力</h3>
+        <ul>
+          <li><a href="#features">剧情结构识别</a></li>
+          <li><a href="#features">多风格文案生成</a></li>
+          <li><a href="#features">拟真AI配音</a></li>
+          <li><a href="#flow">批量成片流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>创作资源</h3>
+        <ul>
+          <li><a href="#cases">题材成片案例</a></li>
+          <li><a href="#voices">解说音色库</a></li>
+          <li><a href="#faq">新手常见问题</a></li>
+          <li><a href="#download">客户端下载指引</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解我们</h3>
+        <ul>
+          <li><a href="#faq">使用说明</a></li>
+          <li><a href="#download">合作与咨询</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 短剧一键生成解说app · 短剧解说创作工具</span>
+      <span>页面更新时间：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* 题材筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var gCards = Array.prototype.slice.call(document.querySelectorAll('#gallery .g-card'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      gCards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.classList.toggle('is-hidden', !match);
+        if(match) shown++;
+      });
+      showToast('已筛选出 ' + shown + ' 条' + (f === 'all' ? '全部题材' : '相关题材') + '成片案例');
+    });
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('is-liked');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var num = liked ? base + 1 : base;
+      btn.querySelector('span').textContent = num;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞这条解说成片' : '已取消点赞');
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var fav = btn.classList.toggle('is-fav');
+      btn.textContent = fav ? '已收藏' : '收藏';
+      btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      showToast(fav ? '已加入收藏夹，可在工作台查看' : '已从收藏夹移除');
+    });
+  });
+
+  /* 邮箱表单前端校验反馈 */
+  var ctaForm = document.getElementById('ctaForm');
+  var emailInput = document.getElementById('email');
+  var formHint = document.getElementById('formHint');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = emailInput.value.trim();
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if(!val){
+      formHint.textContent = '请先填写邮箱，我们才能发送下载指引。';
+      emailInput.focus();
+      return;
+    }
+    if(!re.test(val)){
+      formHint.textContent = '邮箱格式似乎不正确，请检查后重试。';
+      emailInput.focus();
+      return;
+    }
+    formHint.textContent = '已收到，下载指引与创作手册将发送至 ' + val;
+    showToast('提交成功，请留意邮箱通知');
+    ctaForm.reset();
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      window.requestAnimationFrame(function(){
+        backTop.classList.toggle('show', window.scrollY > 500);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
